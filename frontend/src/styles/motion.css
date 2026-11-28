@@ -1,0 +1,93 @@
+.motion-exit, .motion-exit * {
+  pointer-events: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+.gallery-overlay, .storefront-overlay, .compare-picker-overlay {
+  animation: storefront-overlay-in 150ms ease-out both;
+}
+
+@keyframes storefront-overlay-in {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+
+.shop-menu.mobile-menu { animation-duration: 220ms; }
+.shop-menu-backdrop { animation-duration: 150ms; }
+
+.site-header .wide-nav a {
+  position: relative;
+  text-decoration: none;
+}
+
+.site-header .wide-nav a::after {
+  position: absolute;
+  inset: auto 0 -5px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--cream);
+  opacity: 0;
+  transform: scaleX(.35);
+  transition: opacity 150ms, transform 170ms var(--ease-enter);
+  content: "";
+}
+
+.site-header .wide-nav a:is(:hover, :focus-visible, [aria-current])::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.product-section-nav button, .swatch, .storage-option, .care-plan, .fulfillment-choice {
+  transition: background-color 150ms, border-color 150ms, color 150ms, box-shadow 150ms;
+}
+
+.shop-menu-inner a:active, .compare-add:active, .mini-action:active {
+  scale: .98;
+}
+
+.compare-add, .mini-action, .shop-menu-inner a {
+  transition: background-color 150ms, border-color 150ms, color 150ms, opacity 150ms, scale 150ms;
+}
+
+.row-price, .qty > span, .summary-line strong, #installment-amount {
+  font-variant-numeric: tabular-nums;
+}
+
+@supports selector(details::details-content) and (interpolate-size: allow-keywords) {
+  :is(.help-topics details, .compare-spec-accordion, .technical-frame details, .detail-description details, #write-review, .order-cancel) {
+    interpolate-size: allow-keywords;
+  }
+  :is(.help-topics details, .compare-spec-accordion, .technical-frame details, .detail-description details, #write-review, .order-cancel)::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: block-size 220ms var(--ease-enter), opacity 170ms ease-out, content-visibility 220ms allow-discrete;
+  }
+  :is(.help-topics details, .compare-spec-accordion, .technical-frame details, .detail-description details, #write-review, .order-cancel)[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+  .compare-spec-accordion[open] .compare-spec-scroll,
+  .technical-frame details[open] .spec-table,
+  .detail-description details[open] p,
+  .help-topics details[open] p,
+  .review-list #write-review[open] .shop-form {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.help-topics details, .compare-spec-accordion, .technical-frame details, .detail-description details, #write-review, .order-cancel)::details-content {
+    transition-duration: 0s !important;
+  }
+  .shop-menu-inner a:active, .compare-add:active, .mini-action:active, :is(.figma-pill, .btn):not(:disabled):active {
+    scale: none;
+    transform: none;
+  }
+  .product-card:is(:hover, :focus-within) .product-media img,
+  .category-card:is(:hover, :focus-visible) .category-icon,
+  :is(.ad-banner-grid a, .home-wide-ad a, .brand-row a):hover img {
+    transform: none;
+  }
+}

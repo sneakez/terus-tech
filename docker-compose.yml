@@ -1,0 +1,23 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        SITE_URL: ${SITE_URL:-}
+    environment:
+      SITE_URL: ${SITE_URL:-}
+      TERUS_API_URL: http://backend:8080
+      TERUS_CMS_URL: ${TERUS_CMS_URL:-}
+      TERUS_CMS_ADMIN_URL: ${TERUS_CMS_ADMIN_URL:-}
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - backend
+  backend:
+    build: ./backend
+    ports:
+      - "127.0.0.1:5156:8080"
+    volumes:
+      - demo-data:/app/data
+volumes:
+  demo-data:

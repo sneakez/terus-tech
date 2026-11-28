@@ -1,0 +1,301 @@
+{
+  "info": {
+    "name": "TERUS TECH Demo Forms",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Login with a demo mobile number",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/forms/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"identity\":\"0901234567\",\"password\":\"demo1234\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Response status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response has the expected fields\", () => {",
+              "  pm.expect(pm.response.json().message).to.be.a(\"string\");",
+              "  pm.expect([\"mock\", \"backend\"]).to.include(pm.response.json().mode);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject short password",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/forms/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"identity\":\"demo@example.test\",\"password\":\"123\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Response status is 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Response has the expected fields\", () => {",
+              "  pm.expect(pm.response.json().message).to.be.a(\"string\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject invalid OTP",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/forms/verify",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"identity\":\"demo@example.test\",\"code\":\"111111\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Response status is 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Response has the expected fields\", () => {",
+              "  pm.expect(pm.response.json().message).to.be.a(\"string\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Accept demo OTP",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/forms/verify",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"identity\":\"demo@example.test\",\"code\":\"123456\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Response status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response has the expected fields\", () => {",
+              "  pm.expect(pm.response.json().message).to.be.a(\"string\");",
+              "  pm.expect([\"mock\", \"backend\"]).to.include(pm.response.json().mode);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Submit newsletter",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/forms/newsletter",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"terus-news@example.test\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Response status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response has the expected fields\", () => {",
+              "  pm.expect(pm.response.json().message).to.be.a(\"string\");",
+              "  pm.expect([\"mock\", \"backend\"]).to.include(pm.response.json().mode);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Submit product review",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/forms/review",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"product\":\"iphone-16\",\"name\":\"Khách Thử Nghiệm\",\"rating\":5,\"text\":\"Sản phẩm được giao đúng giờ.\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Response status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response has the expected fields\", () => {",
+              "  pm.expect(pm.response.json().message).to.be.a(\"string\");",
+              "  pm.expect([\"mock\", \"backend\"]).to.include(pm.response.json().mode);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Submit support request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/forms/support",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"type\":\"Đơn hàng\",\"order\":\"TT426019\",\"message\":\"Tôi muốn kiểm tra đơn mẫu.\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Response status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response has the expected fields\", () => {",
+              "  pm.expect(pm.response.json().message).to.be.a(\"string\");",
+              "  pm.expect([\"mock\", \"backend\"]).to.include(pm.response.json().mode);",
+              "  pm.expect(pm.response.json().reference).to.match(/^HT[A-F0-9]{8}$/);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Submit pickup checkout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/forms/checkout",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"mode\":\"pickup\",\"postal\":\"70000\",\"name\":\"Khách Thử Nghiệm\",\"email\":\"terus-order@example.test\",\"phone\":\"0901234567\",\"payment\":\"cod\",\"items\":[{\"id\":\"iphone-16\",\"qty\":1}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Response status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Response has the expected fields\", () => {",
+              "  pm.expect(pm.response.json().message).to.be.a(\"string\");",
+              "  pm.expect([\"mock\", \"backend\"]).to.include(pm.response.json().mode);",
+              "  pm.expect(pm.response.json().reference).to.match(/^TT[A-F0-9]{8}$/);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject unavailable pickup location",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/forms/checkout",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"mode\":\"pickup\",\"postal\":\"00000\",\"name\":\"Khách Thử Nghiệm\",\"email\":\"terus-order@example.test\",\"phone\":\"0901234567\",\"payment\":\"cod\",\"items\":[{\"id\":\"iphone-16\",\"qty\":1}]}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Response status is 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Response has the expected fields\", () => {",
+              "  pm.expect(pm.response.json().message).to.be.a(\"string\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

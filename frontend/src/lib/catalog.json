@@ -1,0 +1,1011 @@
+{
+  "products": [
+    {
+      "id": "iphone-16",
+      "name": "Điện thoại iPhone 16 - 256GB",
+      "category": "Điện thoại",
+      "categorySlug": "dien-thoai",
+      "price": 23990000,
+      "oldPrice": 24990000,
+      "rating": 4.9,
+      "reviews": 219,
+      "hot": true,
+      "image": "/assets/iphone-16-ultramarine.png",
+      "colors": [
+        "Xanh",
+        "Trắng",
+        "Hồng",
+        "Bạc"
+      ],
+      "storage": [
+        "256GB"
+      ],
+      "short": "Chip A18, camera kép 48MP và thời lượng pin bền bỉ trong thiết kế gọn nhẹ.",
+      "specs": {
+        "Hệ điều hành": "iOS 18",
+        "Chip xử lý (CPU)": "Apple A18 6 nhân",
+        "Tốc độ CPU": "Hãng không công bố",
+        "Chip đồ họa (GPU)": "Apple GPU 5 nhân",
+        "RAM": "8 GB",
+        "Dung lượng lưu trữ": "256 GB",
+        "Dung lượng còn lại (khả dụng) khoảng": "241 GB",
+        "Màn hình": "OLED 6.1 inch",
+        "Camera": "48MP + 12MP",
+        "Pin": "Phát video đến 22 giờ",
+        "Bảo hành": "12 tháng"
+      }
+    },
+    {
+      "id": "iphone-17-pro",
+      "name": "Điện thoại iPhone 17 Pro Max - 256GB",
+      "category": "Điện thoại",
+      "categorySlug": "dien-thoai",
+      "price": 37990000,
+      "oldPrice": 39990000,
+      "rating": 4.8,
+      "reviews": 187,
+      "hot": true,
+      "image": "/assets/figma/bd6da469-1fdc-4816-96d5-5e472b32baf9.png",
+      "colors": [
+        "Bạc",
+        "Titan",
+        "Đen"
+      ],
+      "storage": [
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "short": "Màn hình ProMotion, hệ camera chuyên nghiệp và hiệu năng mạnh cho sáng tạo.",
+      "specs": {
+        "Màn hình": "OLED ProMotion 6.9 inch",
+        "Chip": "Apple A19 Pro",
+        "Camera": "48MP Pro Fusion",
+        "Pin": "Phát video đến 33 giờ",
+        "Bảo hành": "12 tháng"
+      }
+    },
+    {
+      "id": "pixel-10",
+      "name": "Điện thoại iPhone 14 - 128GB",
+      "category": "Điện thoại",
+      "categorySlug": "dien-thoai",
+      "price": 13990000,
+      "oldPrice": 14990000,
+      "rating": 4.7,
+      "reviews": 96,
+      "hot": false,
+      "image": "/assets/figma/b477e82a-e6c8-4a3c-9342-09dc319cc6bd.png",
+      "colors": [
+        "Xanh",
+        "Trắng",
+        "Đen"
+      ],
+      "storage": [
+        "128GB",
+        "256GB"
+      ],
+      "short": "Màn hình Super Retina XDR và camera kép trong thiết kế nhỏ gọn.",
+      "specs": {
+        "Màn hình": "OLED 6.1 inch",
+        "Chip": "Apple A15 Bionic",
+        "Camera": "12MP + 12MP",
+        "Bảo hành": "12 tháng"
+      }
+    },
+    {
+      "id": "mecha-k87",
+      "name": "Bàn phím cơ TERUS K87 Pro",
+      "category": "Bàn phím",
+      "categorySlug": "ban-phim",
+      "price": 2350000,
+      "oldPrice": 2690000,
+      "rating": 4.9,
+      "reviews": 342,
+      "hot": true,
+      "image": "/assets/figma/a994653a-0dab-47cb-928d-41ca0f32f6df.png",
+      "colors": [
+        "Trắng",
+        "Đen",
+        "Xám"
+      ],
+      "storage": [
+        "Red switch",
+        "Brown switch",
+        "Silent switch"
+      ],
+      "short": "Layout 87 phím, hot-swap, kết nối ba chế độ và keycap PBT.",
+      "specs": {
+        "Layout": "TKL 87 phím",
+        "Kết nối": "USB-C / Bluetooth / 2.4GHz",
+        "Pin": "4000mAh",
+        "Keycap": "PBT Double-shot",
+        "Bảo hành": "24 tháng"
+      }
+    },
+    {
+      "id": "mecha-neo",
+      "name": "Bàn phím cơ MacBook Neo Low-profile",
+      "category": "Bàn phím",
+      "categorySlug": "ban-phim",
+      "price": 1890000,
+      "oldPrice": 2190000,
+      "rating": 4.8,
+      "reviews": 126,
+      "hot": false,
+      "image": "/assets/figma/7fe88eca-29a8-495a-b89a-e41c6d0b80b4.png",
+      "colors": [
+        "Trắng",
+        "Hồng",
+        "Xám"
+      ],
+      "storage": [
+        "Linear",
+        "Tactile"
+      ],
+      "short": "Thiết kế low-profile mỏng nhẹ, tối ưu cho Mac và thiết bị di động.",
+      "descriptionDetails": [
+        [
+          "Kiểu dáng gọn",
+          "Bố cục 75% phù hợp khi cần thêm khoảng trống trên bàn. Keycap PBT dáng thấp đi cùng thiết kế low-profile."
+        ],
+        [
+          "Hai cách kết nối",
+          "Dùng Bluetooth với thiết bị hỗ trợ hoặc kết nối qua cổng USB-C."
+        ],
+        [
+          "Lựa chọn switch",
+          "Có hai phiên bản Linear và Tactile. Phiên bản được chọn sẽ hiển thị trong giỏ hàng."
+        ]
+      ],
+      "specs": {
+        "Layout": "75%",
+        "Kết nối": "Bluetooth / USB-C",
+        "Pin": "2400mAh",
+        "Keycap": "Low-profile PBT",
+        "Bảo hành": "24 tháng"
+      }
+    },
+    {
+      "id": "laptop-neo",
+      "name": "Laptop NeoBook Air 14 OLED",
+      "category": "Laptop",
+      "categorySlug": "laptop",
+      "price": 24990000,
+      "oldPrice": 27990000,
+      "rating": 4.7,
+      "reviews": 88,
+      "hot": true,
+      "image": "/assets/figma/6515215e-5b74-42d1-9d65-fb1104d95e78.png",
+      "colors": [
+        "Bạc",
+        "Xám",
+        "Xanh"
+      ],
+      "storage": [
+        "16GB / 512GB",
+        "32GB / 1TB"
+      ],
+      "short": "Màn hình OLED sắc nét, hiệu năng cân bằng và pin cả ngày.",
+      "specs": {
+        "Màn hình": "14 inch OLED 2.8K",
+        "CPU": "Intel Core Ultra 7",
+        "RAM": "16GB LPDDR5X",
+        "Ổ cứng": "512GB NVMe",
+        "Bảo hành": "24 tháng"
+      }
+    },
+    {
+      "id": "headphone-wave",
+      "name": "Tai nghe Wave ANC Studio",
+      "category": "Tai nghe",
+      "categorySlug": "tai-nghe",
+      "price": 3290000,
+      "oldPrice": 3790000,
+      "rating": 4.8,
+      "reviews": 167,
+      "hot": false,
+      "image": "/assets/figma/1da37807-6f8f-4b15-883c-f501de659470.png",
+      "colors": [
+        "Đen",
+        "Kem",
+        "Xanh"
+      ],
+      "storage": [
+        "Standard"
+      ],
+      "short": "Chống ồn chủ động, âm thanh không gian và 40 giờ nghe nhạc.",
+      "specs": {
+        "Driver": "40mm",
+        "Kết nối": "Bluetooth 5.4",
+        "Pin": "40 giờ",
+        "Chống ồn": "Hybrid ANC",
+        "Bảo hành": "18 tháng"
+      }
+    },
+    {
+      "id": "watch-loop",
+      "name": "Đồng hồ Loop S AMOLED",
+      "category": "Đồng hồ",
+      "categorySlug": "dong-ho",
+      "price": 4990000,
+      "oldPrice": 5490000,
+      "rating": 4.6,
+      "reviews": 73,
+      "hot": false,
+      "image": "/assets/figma/5435aee2-647d-4b9e-b49f-d0e5202bd330.png",
+      "colors": [
+        "Đen",
+        "Bạc",
+        "Vàng"
+      ],
+      "storage": [
+        "41mm",
+        "45mm"
+      ],
+      "short": "Theo dõi sức khỏe chuyên sâu, GPS độc lập và màn hình AMOLED.",
+      "specs": {
+        "Màn hình": "AMOLED",
+        "Kết nối": "Bluetooth / GPS",
+        "Pin": "7 ngày",
+        "Kháng nước": "5ATM",
+        "Bảo hành": "12 tháng"
+      }
+    },
+    {
+      "id": "phu-kien-standard",
+      "name": "Củ sạc nhanh USB-C",
+      "category": "Phụ kiện",
+      "categorySlug": "phu-kien",
+      "image": "/assets/figma/ffbc140b-286e-4b97-9054-908118aad1bc.png",
+      "price": 650000,
+      "oldPrice": 1150000,
+      "rating": 4.8,
+      "reviews": 24,
+      "hot": false,
+      "colors": [
+        "Tiêu chuẩn"
+      ],
+      "storage": [
+        "Tiêu chuẩn"
+      ],
+      "short": "Sản phẩm chính hãng tại TERUS TECH.",
+      "specs": {
+        "Bảo hành": "12 tháng"
+      }
+    },
+    {
+      "id": "dieu-hoa-standard",
+      "name": "Điều hòa Inverter",
+      "category": "Điều hòa",
+      "categorySlug": "dieu-hoa",
+      "image": "/assets/figma/48ed37ad-b7e1-406b-93a0-b7636dc7775b.png",
+      "price": 8990000,
+      "oldPrice": 9490000,
+      "rating": 4.8,
+      "reviews": 24,
+      "hot": false,
+      "colors": [
+        "Tiêu chuẩn"
+      ],
+      "storage": [
+        "Tiêu chuẩn"
+      ],
+      "short": "Sản phẩm chính hãng tại TERUS TECH.",
+      "specs": {
+        "Bảo hành": "12 tháng"
+      }
+    },
+    {
+      "id": "tablet-standard",
+      "name": "Apple iPad 10",
+      "category": "Tablet",
+      "categorySlug": "tablet",
+      "image": "/assets/figma/aeefafa0-b4aa-4d80-bc61-f88d2c96b0c5.png",
+      "price": 10490000,
+      "oldPrice": 10990000,
+      "rating": 4.8,
+      "reviews": 24,
+      "hot": false,
+      "colors": [
+        "Tiêu chuẩn"
+      ],
+      "storage": [
+        "Tiêu chuẩn"
+      ],
+      "short": "Sản phẩm chính hãng tại TERUS TECH.",
+      "specs": {
+        "Bảo hành": "12 tháng"
+      }
+    },
+    {
+      "id": "man-hinh-standard",
+      "name": "Màn hình QLED",
+      "category": "Màn hình",
+      "categorySlug": "man-hinh",
+      "image": "/assets/figma/1473a777-bd54-4dfa-b9ca-94bea136f6a6.png",
+      "price": 6490000,
+      "oldPrice": 6990000,
+      "rating": 4.8,
+      "reviews": 24,
+      "hot": false,
+      "colors": [
+        "Tiêu chuẩn"
+      ],
+      "storage": [
+        "Tiêu chuẩn"
+      ],
+      "short": "Sản phẩm chính hãng tại TERUS TECH.",
+      "specs": {
+        "Bảo hành": "12 tháng"
+      }
+    },
+    {
+      "id": "tivi-standard",
+      "name": "Redmi Smart Fire TV 32",
+      "category": "Tivi",
+      "categorySlug": "tivi",
+      "image": "/assets/figma/434adaed-cd64-4ba0-b811-0cc2fbb88295.png",
+      "price": 5490000,
+      "oldPrice": 5990000,
+      "rating": 4.8,
+      "reviews": 24,
+      "hot": false,
+      "colors": [
+        "Tiêu chuẩn"
+      ],
+      "storage": [
+        "Tiêu chuẩn"
+      ],
+      "short": "Sản phẩm chính hãng tại TERUS TECH.",
+      "specs": {
+        "Bảo hành": "12 tháng"
+      }
+    },
+    {
+      "id": "tu-lanh-standard",
+      "name": "Tủ lạnh Samsung Digital Inverter",
+      "category": "Tủ lạnh",
+      "categorySlug": "tu-lanh",
+      "image": "/assets/figma/07d13448-8625-4be0-bbce-a15af4c7e16f.png",
+      "price": 7390000,
+      "oldPrice": 7890000,
+      "rating": 4.8,
+      "reviews": 24,
+      "hot": false,
+      "colors": [
+        "Tiêu chuẩn"
+      ],
+      "storage": [
+        "Tiêu chuẩn"
+      ],
+      "short": "Sản phẩm chính hãng tại TERUS TECH.",
+      "specs": {
+        "Bảo hành": "12 tháng"
+      }
+    },
+    {
+      "id": "may-giat-standard",
+      "name": "Máy giặt Inverter",
+      "category": "Máy giặt",
+      "categorySlug": "may-giat",
+      "image": "/assets/figma/8b29139d-0c79-4bb7-9fe5-a21379806f20.png",
+      "price": 8490000,
+      "oldPrice": 8990000,
+      "rating": 4.8,
+      "reviews": 24,
+      "hot": false,
+      "colors": [
+        "Tiêu chuẩn"
+      ],
+      "storage": [
+        "Tiêu chuẩn"
+      ],
+      "short": "Sản phẩm chính hãng tại TERUS TECH.",
+      "specs": {
+        "Bảo hành": "12 tháng"
+      }
+    },
+    {
+      "id": "iphone-air-black",
+      "name": "Điện thoại iPhone Air 256GB",
+      "category": "Điện thoại",
+      "categorySlug": "dien-thoai",
+      "price": 26990000,
+      "image": "/assets/figma/c196a693-c969-4a9c-bc75-fa1a6c437307.png",
+      "oldPrice": 27290000,
+      "rating": 4.8,
+      "reviews": 219,
+      "hot": true,
+      "colors": [
+        "Tiêu chuẩn"
+      ],
+      "storage": [
+        "Tiêu chuẩn"
+      ],
+      "short": "Sản phẩm chính hãng tại TERUS TECH.",
+      "specs": {
+        "Bảo hành": "12 tháng"
+      }
+    },
+    {
+      "id": "macbook-pro",
+      "name": "Apple MacBook Pro",
+      "category": "Laptop",
+      "categorySlug": "laptop",
+      "price": 39990000,
+      "image": "/assets/figma/fef9a136-330d-4dc3-9eb8-bacc28bc6c11.png",
+      "oldPrice": 40290000,
+      "rating": 4.8,
+      "reviews": 219,
+      "hot": true,
+      "colors": [
+        "Tiêu chuẩn"
+      ],
+      "storage": [
+        "Tiêu chuẩn"
+      ],
+      "short": "Sản phẩm chính hãng tại TERUS TECH.",
+      "specs": {
+        "Bảo hành": "12 tháng"
+      }
+    },
+    {
+      "id": "laptop-silver",
+      "name": "Laptop màn hình OLED",
+      "category": "Laptop",
+      "categorySlug": "laptop",
+      "price": 18990000,
+      "image": "/assets/figma/5a2658a1-c515-40af-8500-f37c07100192.png",
+      "oldPrice": 19290000,
+      "rating": 4.8,
+      "reviews": 219,
+      "hot": true,
+      "colors": [
+        "Tiêu chuẩn"
+      ],
+      "storage": [
+        "Tiêu chuẩn"
+      ],
+      "short": "Sản phẩm chính hãng tại TERUS TECH.",
+      "specs": {
+        "Bảo hành": "12 tháng"
+      }
+    },
+    {
+      "id": "laptop-gaming",
+      "name": "Laptop Gaming",
+      "category": "Laptop",
+      "categorySlug": "laptop",
+      "price": 23990000,
+      "image": "/assets/figma/c09a50df-08f5-43b9-a2ce-fe2d42d69282.png",
+      "oldPrice": 24290000,
+      "rating": 4.8,
+      "reviews": 219,
+      "hot": true,
+      "colors": [
+        "Tiêu chuẩn"
+      ],
+      "storage": [
+        "Tiêu chuẩn"
+      ],
+      "short": "Sản phẩm chính hãng tại TERUS TECH.",
+      "specs": {
+        "Bảo hành": "12 tháng"
+      }
+    },
+    {
+      "id": "oneplus-buds",
+      "name": "Tai nghe OnePlus Buds",
+      "category": "Tai nghe",
+      "categorySlug": "tai-nghe",
+      "price": 1990000,
+      "image": "/assets/figma/d2010d97-4e84-4c57-830a-5ea075ad791e.png",
+      "oldPrice": 2290000,
+      "rating": 4.8,
+      "reviews": 219,
+      "hot": true,
+      "colors": [
+        "Tiêu chuẩn"
+      ],
+      "storage": [
+        "Tiêu chuẩn"
+      ],
+      "short": "Sản phẩm chính hãng tại TERUS TECH.",
+      "specs": {
+        "Bảo hành": "12 tháng"
+      }
+    },
+    {
+      "id": "power-bank-urbn",
+      "name": "Pin sạc dự phòng URBN",
+      "category": "Phụ kiện",
+      "categorySlug": "phu-kien",
+      "price": 590000,
+      "image": "/assets/figma/f9d83d94-ef20-4234-ac06-4639040cb3bb.png",
+      "oldPrice": 890000,
+      "rating": 4.8,
+      "reviews": 219,
+      "hot": true,
+      "colors": [
+        "Tiêu chuẩn"
+      ],
+      "storage": [
+        "Tiêu chuẩn"
+      ],
+      "short": "Sản phẩm chính hãng tại TERUS TECH.",
+      "specs": {
+        "Bảo hành": "12 tháng"
+      }
+    },
+    {
+      "id": "magsafe-power",
+      "name": "Pin dự phòng MagSafe",
+      "category": "Phụ kiện",
+      "categorySlug": "phu-kien",
+      "price": 790000,
+      "image": "/assets/figma/e870e217-d2f9-4844-bbc7-b8253e3c2f38.png",
+      "oldPrice": 1090000,
+      "rating": 4.8,
+      "reviews": 219,
+      "hot": true,
+      "colors": [
+        "Tiêu chuẩn"
+      ],
+      "storage": [
+        "Tiêu chuẩn"
+      ],
+      "short": "Sản phẩm chính hãng tại TERUS TECH.",
+      "specs": {
+        "Bảo hành": "12 tháng"
+      }
+    },
+    {
+      "id": "printer-hp",
+      "name": "Máy in HP",
+      "category": "Phụ kiện",
+      "categorySlug": "phu-kien",
+      "price": 3490000,
+      "image": "/assets/figma/be0097f5-245d-4088-95a2-455a6de62de6.png",
+      "oldPrice": 3790000,
+      "rating": 4.8,
+      "reviews": 219,
+      "hot": true,
+      "colors": [
+        "Tiêu chuẩn"
+      ],
+      "storage": [
+        "Tiêu chuẩn"
+      ],
+      "short": "Sản phẩm chính hãng tại TERUS TECH.",
+      "specs": {
+        "Bảo hành": "12 tháng"
+      }
+    },
+    {
+      "id": "apple-usbc-20w",
+      "name": "Adapter sạc Apple USB-C 20W",
+      "category": "Phụ kiện",
+      "categorySlug": "phu-kien",
+      "price": 500000,
+      "image": "/assets/figma/ffbc140b-286e-4b97-9054-908118aad1bc.png",
+      "oldPrice": 800000,
+      "rating": 4.8,
+      "reviews": 219,
+      "hot": true,
+      "colors": [
+        "Tiêu chuẩn"
+      ],
+      "storage": [
+        "Tiêu chuẩn"
+      ],
+      "short": "Sản phẩm chính hãng tại TERUS TECH.",
+      "specs": {
+        "Bảo hành": "12 tháng"
+      }
+    },
+    {
+      "id": "apple-magsafe-case",
+      "name": "Ốp lưng MagSafe iPhone 16 Nhựa Trong Apple",
+      "category": "Phụ kiện",
+      "categorySlug": "phu-kien",
+      "price": 1110000,
+      "image": "/assets/figma/e870e217-d2f9-4844-bbc7-b8253e3c2f38.png",
+      "oldPrice": 1410000,
+      "rating": 4.8,
+      "reviews": 219,
+      "hot": true,
+      "colors": [
+        "Tiêu chuẩn"
+      ],
+      "storage": [
+        "Tiêu chuẩn"
+      ],
+      "short": "Sản phẩm chính hãng tại TERUS TECH.",
+      "specs": {
+        "Bảo hành": "12 tháng"
+      }
+    }
+  ],
+  "stories": [
+    {
+      "id": "chatgpt-search",
+      "title": "ChatGPT Search đang cố gắng thay thế Google trở thành công cụ tìm kiếm chính của bạn",
+      "excerpt": "Cuộc chiến tìm kiếm bắt đầu với một trải nghiệm hội thoại gần gũi hơn.",
+      "image": "/assets/figma/8951a121-580d-4889-b671-712314dd5275.png",
+      "author": "L.C Vỹ",
+      "date": "04/11/2026",
+      "category": "AI"
+    },
+    {
+      "id": "oneplus-13",
+      "title": "OnePlus 13 được công bố với chip Snapdragon thế hệ mới",
+      "excerpt": "Hiệu năng cao cấp, camera tốt hơn và ngôn ngữ thiết kế tinh giản.",
+      "image": "/assets/figma/46f549e8-cbcd-4cba-927b-1148339e204a.png",
+      "author": "T.G Hùng",
+      "date": "01/11/2026",
+      "category": "Điện thoại"
+    },
+    {
+      "id": "laptop-future",
+      "title": "Laptop mỏng nhẹ đang thay đổi cách chúng ta làm việc",
+      "excerpt": "Sức mạnh, thời lượng pin và AI tại chỗ hội tụ trong một thiết bị.",
+      "image": "/assets/figma/08d2f8df-e0e0-4535-be0a-c50012774688.png",
+      "author": "N.H Tiến",
+      "date": "28/10/2026",
+      "category": "Laptop"
+    },
+    {
+      "id": "audio-space",
+      "title": "Âm thanh không gian: từ phòng thu đến tai nghe",
+      "excerpt": "Công nghệ mô phỏng không gian đang trở nên phổ biến hơn bao giờ hết.",
+      "image": "/assets/figma/ccf57493-386d-4f0a-b7ff-3f1af507a6c3.png",
+      "author": "L.C Vỹ",
+      "date": "21/10/2026",
+      "category": "Âm thanh"
+    }
+  ],
+  "editorialCards": [
+    {
+      "id": "macbook-neo",
+      "image": "/assets/figma/08d2f8df-e0e0-4535-be0a-c50012774688.png",
+      "title": "Ưu đãi dành cho MacBook Neo có thể giảm xuống còn 14.000.000đ",
+      "category": "Laptop",
+      "author": "N.H Tiến",
+      "date": "12 tháng 3, 2026"
+    },
+    {
+      "id": "whatsapp-family",
+      "image": "/assets/figma/1ad4498e-0c9e-46cb-bd0c-5138a968f83f.png",
+      "title": "WhatsApp triển khai tính năng tài khoản phụ huynh quản lý",
+      "category": "Mạng xã hội",
+      "author": "N.H Tiến",
+      "date": "12 tháng 3, 2026"
+    },
+    {
+      "id": "sonos-play",
+      "image": "/assets/figma/ccf57493-386d-4f0a-b7ff-3f1af507a6c3.png",
+      "title": "Loa Sonos Play và Era 100 SL đã được ra mắt",
+      "category": "Phụ kiện",
+      "author": "N.H Tiến",
+      "date": "12 tháng 3, 2026"
+    },
+    {
+      "id": "xiaomi-hyperos",
+      "image": "/assets/figma/8951a121-580d-4889-b671-712314dd5275.png",
+      "title": "Xiaomi xác nhận lịch trình triển khai HyperOS 3.1",
+      "category": "Phần mềm",
+      "author": "N.H Tiến",
+      "date": "12 tháng 3, 2026"
+    },
+    {
+      "id": "iphone-india",
+      "image": "/assets/figma/46f549e8-cbcd-4cba-927b-1148339e204a.png",
+      "title": "Hiện nay, cứ 4 chiếc iPhone thì có 1 chiếc được sản xuất tại Ấn Độ",
+      "category": "Điện thoại",
+      "author": "N.H Tiến",
+      "date": "12 tháng 3, 2026"
+    },
+    {
+      "id": "xiaomi-ipad",
+      "image": "/assets/figma/c6ff6972-b1fa-4364-aaf6-00320b0a149e.png",
+      "title": "Xiaomi Pad 8 vs Apple iPad thế hệ thứ 11",
+      "category": "Tablet",
+      "author": "N.H Tiến",
+      "date": "12 tháng 3, 2026"
+    },
+    {
+      "id": "nothing-oneplus",
+      "image": "/assets/figma/3fdbba3a-85cf-4203-8872-ab865e531f28.png",
+      "title": "Nothing Phone (4a) Pro vs OnePlus 15R",
+      "category": "Điện thoại",
+      "author": "N.H Tiến",
+      "date": "12 tháng 3, 2026"
+    },
+    {
+      "id": "chon-dieu-hoa",
+      "image": "/assets/figma/cd668b5d-242a-4d1d-8cfd-a4f2ce6e76ae.png",
+      "title": "Chọn điều hòa phù hợp cho phòng của bạn",
+      "category": "Điều hòa",
+      "author": "N.H Tiến",
+      "date": "12 tháng 3, 2026"
+    },
+    {
+      "id": "samsung-settings",
+      "image": "/assets/figma/e9287474-afa7-46cf-99d6-a8d74d0da69f.png",
+      "title": "10 cài đặt cần tinh chỉnh trên chiếc Samsung Galaxy S26 Ultra mới của bạn",
+      "category": "Điện thoại",
+      "author": "N.H Tiến",
+      "date": "12 tháng 3, 2026"
+    },
+    {
+      "id": "airpods-noise",
+      "image": "/assets/figma/89a09ca4-ce71-4d1b-9b59-552c02792413.png",
+      "title": "Cách kích hoạt tính năng khử tiếng ồn trên AirPods",
+      "category": "Phụ kiện",
+      "author": "N.H Tiến",
+      "date": "12 tháng 3, 2026"
+    },
+    {
+      "id": "gemini-lyria",
+      "image": "/assets/figma/792c58d3-4441-482e-a701-28c5b0881a5a.png",
+      "title": "Hướng dẫn cách sử dụng Lyria 3 trong Gemini",
+      "category": "AI",
+      "author": "N.H Tiến",
+      "date": "12 tháng 3, 2026"
+    },
+    {
+      "id": "review-xiaomi",
+      "image": "/assets/figma/4f639799-8ca0-4579-ae51-037a8ac0cd9a.png",
+      "title": "Review Xiaomi Pad 8",
+      "category": "Tablet",
+      "author": "N.H Tiến",
+      "date": "12 tháng 3, 2026"
+    },
+    {
+      "id": "macbook-features",
+      "image": "/assets/figma/08d2f8df-e0e0-4535-be0a-c50012774688.png",
+      "title": "5 tính năng nổi bật của MacBook Neo",
+      "category": "Laptop",
+      "author": "N.H Tiến",
+      "date": "12 tháng 3, 2026"
+    }
+  ],
+  "categories": [
+    {
+      "slug": "all",
+      "label": "Tất cả",
+      "image": "4e8087fe-8639-4163-893a-35f6eab77b55.svg"
+    },
+    {
+      "slug": "dien-thoai",
+      "label": "Điện thoại",
+      "image": "d28c6902-a95e-400b-ac3b-acccdf84fd02.png"
+    },
+    {
+      "slug": "laptop",
+      "label": "Laptop",
+      "image": "6515215e-5b74-42d1-9d65-fb1104d95e78.png"
+    },
+    {
+      "slug": "phu-kien",
+      "label": "Phụ kiện",
+      "image": "ffbc140b-286e-4b97-9054-908118aad1bc.png"
+    },
+    {
+      "slug": "dieu-hoa",
+      "label": "Điều hòa",
+      "image": "48ed37ad-b7e1-406b-93a0-b7636dc7775b.png"
+    },
+    {
+      "slug": "tablet",
+      "label": "Tablet",
+      "image": "aeefafa0-b4aa-4d80-bc61-f88d2c96b0c5.png"
+    },
+    {
+      "slug": "man-hinh",
+      "label": "Màn hình",
+      "image": "1473a777-bd54-4dfa-b9ca-94bea136f6a6.png"
+    },
+    {
+      "slug": "tivi",
+      "label": "Tivi",
+      "image": "434adaed-cd64-4ba0-b811-0cc2fbb88295.png"
+    },
+    {
+      "slug": "tu-lanh",
+      "label": "Tủ lạnh",
+      "image": "07d13448-8625-4be0-bbce-a15af4c7e16f.png"
+    },
+    {
+      "slug": "may-giat",
+      "label": "Máy giặt",
+      "image": "8b29139d-0c79-4bb7-9fe5-a21379806f20.png"
+    }
+  ],
+  "heroSlides": [
+    {
+      "title": "ĐỈNH CAO CÔNG NGHỆ",
+      "copy": "Thiết kế tinh tế, hiệu năng vượt trội.",
+      "action": "KHÁM PHÁ NGAY",
+      "path": "/category/ban-phim",
+      "art": "/assets/figma/a994653a-0dab-47cb-928d-41ca0f32f6df.png",
+      "theme": "keyboard",
+      "cover": true
+    },
+    {
+      "title": "ĐIỆN THOẠI NỔI BẬT",
+      "copy": "Chọn thiết bị phù hợp với nhu cầu của bạn.",
+      "action": "XEM ĐIỆN THOẠI",
+      "path": "/category/dien-thoai",
+      "art": "/assets/iphone-16-ultramarine.png",
+      "theme": "phone"
+    },
+    {
+      "title": "CHINH PHỤC ĐỈNH CAO",
+      "copy": "Khám phá thiết bị cho góc gaming của bạn.",
+      "action": "XEM BỘ SƯU TẬP",
+      "path": "/category/gaming",
+      "art": "/assets/figma/a69c2256-8c6d-4732-8fcd-c4296a82b7b0.png",
+      "theme": "gaming"
+    },
+    {
+      "title": "LÀM VIỆC THÔNG MINH",
+      "copy": "Laptop cho công việc, học tập và sáng tạo.",
+      "action": "XEM LAPTOP",
+      "path": "/category/laptop",
+      "art": "/assets/figma/5a2658a1-c515-40af-8500-f37c07100192.png",
+      "theme": "work"
+    },
+    {
+      "title": "PHỤ KIỆN THÔNG MINH",
+      "copy": "Tìm phụ kiện cho những thiết bị bạn dùng mỗi ngày.",
+      "action": "XEM PHỤ KIỆN",
+      "path": "/category/phu-kien",
+      "art": "/assets/figma/5435aee2-647d-4b9e-b49f-d0e5202bd330.png",
+      "theme": "accessories"
+    },
+    {
+      "title": "MỞ RỘNG GÓC NHÌN",
+      "copy": "Khám phá màn hình và TV cho không gian của bạn.",
+      "action": "XEM MÀN HÌNH",
+      "path": "/category/man-hinh",
+      "art": "/assets/figma/434adaed-cd64-4ba0-b811-0cc2fbb88295.png",
+      "theme": "screen"
+    },
+    {
+      "title": "TÍN ĐỒ CÔNG NGHỆ",
+      "copy": "Khám phá tin tức, đánh giá và hướng dẫn từ TechExplore.",
+      "action": "ĐỌC TECH EXPLORE",
+      "path": "/explore",
+      "art": "/assets/figma/54eaa992-d1d7-4af5-b952-1d250c9e8e73.png",
+      "theme": "explore"
+    }
+  ],
+  "deliveryZones": [
+    {
+      "code": "70000",
+      "city": "TP. Hồ Chí Minh",
+      "district": "Tân Phú",
+      "store": "TERUS TECH Tân Phú",
+      "fast": true
+    },
+    {
+      "code": "10000",
+      "city": "Hà Nội",
+      "district": "Cầu Giấy",
+      "store": "TERUS TECH Cầu Giấy",
+      "fast": true
+    },
+    {
+      "code": "50000",
+      "city": "Đà Nẵng",
+      "district": "Hải Châu",
+      "store": "TERUS TECH Hải Châu",
+      "fast": false
+    },
+    {
+      "code": "90000",
+      "city": "Cần Thơ",
+      "district": "Ninh Kiều",
+      "store": "TERUS TECH Ninh Kiều",
+      "fast": false
+    }
+  ],
+  "deliveryModes": {
+    "standard": {
+      "label": "Giao tiêu chuẩn",
+      "time": "2–4 ngày",
+      "fee": 0
+    },
+    "express": {
+      "label": "Giao nhanh",
+      "time": "Trong 24 giờ",
+      "fee": 30000
+    },
+    "pickup": {
+      "label": "Nhận tại cửa hàng",
+      "time": "Trong giờ mở cửa",
+      "fee": 0
+    }
+  },
+  "helpTopics": [
+    [
+      "giao-hang",
+      "Giao hàng được kiểm tra thế nào?",
+      "Chọn khu vực ở trang sản phẩm hoặc giỏ hàng. Bản thử nghiệm hiển thị các hình thức nhận hàng theo khu vực mẫu."
+    ],
+    [
+      "don-hang",
+      "Làm sao theo dõi hoặc hủy đơn?",
+      "Mở Tra cứu đơn hàng và nhập mã sau khi đặt. Đơn mẫu có thể hủy khi đang xác nhận hoặc chuẩn bị hàng."
+    ],
+    [
+      "doi-tra",
+      "Làm sao yêu cầu đổi trả?",
+      "Tạo yêu cầu hỗ trợ với loại Đổi trả và mã đơn để ghi lại nội dung cần xử lý."
+    ],
+    [
+      "bao-hanh",
+      "Tìm gói bảo vệ đã chọn ở đâu?",
+      "Mở Thiết bị và gói bảo vệ trong tài khoản để xem các sản phẩm kèm gói từ đơn đã đặt."
+    ],
+    [
+      "thanh-toan",
+      "Prototype có những phương thức thanh toán nào?",
+      "Bạn có thể thử COD, thanh toán online hoặc trả góp minh họa ở bước đặt hàng. Đơn demo được lưu trên thiết bị đang dùng."
+    ],
+    [
+      "bao-mat",
+      "Dữ liệu thử nghiệm được lưu ở đâu?",
+      "Prototype lưu đơn, địa chỉ được chọn lưu, đánh giá và yêu cầu hỗ trợ trong trình duyệt. Hãy dùng thông tin mẫu."
+    ],
+    [
+      "thu-cu",
+      "Giá thu cũ được tính ra sao?",
+      "Bộ ước tính minh họa dùng độ tuổi và tình trạng máy. Mức áp dụng thực tế cần kiểm định thiết bị."
+    ]
+  ],
+  "guideTopics": [
+    [
+      "dien-thoai",
+      "Chọn điện thoại",
+      "Ưu tiên pin, camera hay hiệu năng theo thói quen sử dụng. So sánh dung lượng và kích thước màn hình của các mẫu phù hợp."
+    ],
+    [
+      "laptop",
+      "Chọn laptop",
+      "Đối chiếu RAM và dung lượng lưu trữ với công việc hằng ngày. Kiểm tra thêm trọng lượng, cổng kết nối và thời lượng pin."
+    ],
+    [
+      "tai-nghe",
+      "Chọn tai nghe",
+      "Bắt đầu từ kiểu đeo và môi trường sử dụng. So sánh khả năng chống ồn, mic thoại và thời lượng pin."
+    ],
+    [
+      "ban-phim",
+      "Chọn bàn phím cơ",
+      "Chọn bố cục theo không gian bàn và loại switch theo cảm giác gõ. Kiểm tra kết nối và khả năng thay switch."
+    ]
+  ],
+  "sampleReviews": [
+    {
+      "name": "Momo",
+      "rating": 5,
+      "text": "Đóng gói chắc chắn và giao đúng hẹn.",
+      "date": 1764810000000
+    },
+    {
+      "name": "Minh",
+      "rating": 5,
+      "text": "Thao tác dễ dùng và phù hợp nhu cầu hằng ngày.",
+      "date": 1764723600000
+    },
+    {
+      "name": "An",
+      "rating": 4,
+      "text": "Sản phẩm ổn, mình muốn có thêm hướng dẫn cài đặt ban đầu.",
+      "date": 1764637200000
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+services:
+  wordpress:
+    image: wordpress:php8.3-apache
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5180:80"
+    environment:
+      WORDPRESS_DB_HOST: database
+      WORDPRESS_DB_USER: terus
+      WORDPRESS_DB_NAME: terus_cms
+      WORDPRESS_DB_PASSWORD: ${TERUS_WP_DB_PASSWORD:?Set TERUS_WP_DB_PASSWORD}
+      WORDPRESS_CONFIG_EXTRA: |
+        define('DISALLOW_FILE_EDIT', true);
+    volumes:
+      - wordpress-files:/var/www/html
+      - ./wordpress/mu-plugins:/var/www/html/wp-content/mu-plugins:ro
+    networks: [default, editorial]
+  database:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+      MARIADB_USER: terus
+      MARIADB_DATABASE: terus_cms
+      MARIADB_PASSWORD: ${TERUS_WP_DB_PASSWORD:?Set TERUS_WP_DB_PASSWORD}
+    volumes:
+      - wordpress-db:/var/lib/mysql
+volumes:
+  wordpress-files:
+  wordpress-db:
+networks:
+  editorial:
+    name: terus-editorial

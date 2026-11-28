@@ -1,0 +1,10 @@
+services:
+  frontend:
+    environment:
+      TERUS_CMS_URL: http://wordpress
+      TERUS_CMS_ADMIN_URL: http://127.0.0.1:5180/wp-admin/
+    networks: [default, editorial]
+networks:
+  editorial:
+    external: true
+    name: terus-editorial
