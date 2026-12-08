@@ -2,16 +2,46 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy("sign-in", context => System.Threading.RateLimiting.RateLimitPartition.GetFixedWindowLimiter(
+        context.Connection.RemoteIpAddress?.ToString() ?? "local",
+        _ => new System.Threading.RateLimiting.FixedWindowRateLimiterOptions { PermitLimit = 20, Window = TimeSpan.FromMinutes(1) }));
+});
+builder.Services.AddProblemDetails();
+builder.Services.ConfigureHttpJsonOptions(options => options.SerializerOptions.MaxDepth = 32);
 builder.ConfigureAdmin();
 builder.Services.AddSingleton(_ => new CommerceStore(
     builder.Configuration["TERUS_DATA_DIR"] ?? Path.Combine(builder.Environment.ContentRootPath, ".data")));
+builder.WebHost.ConfigureKestrel(options =>
+{
+    options.AddServerHeader = false;
+    options.Limits.MaxRequestBodySize = 10_000_000;
+});
 var app = builder.Build();
+app.Use(async (context, next) =>
+{
+    context.Response.OnStarting(() =>
+    {
+        context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+        if (context.Request.Path.StartsWithSegments("/api") || context.Request.Path.StartsWithSegments("/internal"))
+            context.Response.Headers.CacheControl = "no-store";
+        return Task.CompletedTask;
+    });
+    await next();
+});
+app.UseExceptionHandler();
+app.UseRouting();
+app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapGet("/health", () => Results.Ok(new { status = "ok", mode = "demo" }));
 app.MapPost("/api/forms/{action}", IResult (string action, JsonElement input, CommerceStore store) =>
 {
+    if (!app.Environment.IsDevelopment())
+        return Results.NotFound();
     if (!DemoForms.Messages.TryGetValue(action, out var message))
         return Results.NotFound(new { message = "Không tìm thấy biểu mẫu." });
     if (input.ValueKind != JsonValueKind.Object)
@@ -21,7 +51,7 @@ app.MapPost("/api/forms/{action}", IResult (string action, JsonElement input, Co
         return Results.BadRequest(new { message = error });
 
     return CommerceOperations.Result(() => CommerceOperations.AcceptForm(action, message, input, store));
-});
+}).RequireRateLimiting("sign-in");
 app.MapStorefront();
 app.MapAdmin();
 app.Run();

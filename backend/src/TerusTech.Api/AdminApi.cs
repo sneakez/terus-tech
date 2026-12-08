@@ -41,9 +41,9 @@ static partial class AdminApi
             options.Cookie.Path = "/api/admin";
             options.Cookie.HttpOnly = true;
             options.Cookie.SameSite = SameSiteMode.Strict;
-            options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+            options.Cookie.SecurePolicy = builder.Environment.IsDevelopment() ? CookieSecurePolicy.SameAsRequest : CookieSecurePolicy.Always;
             options.ExpireTimeSpan = TimeSpan.FromHours(8);
-            options.SlidingExpiration = true;
+            options.SlidingExpiration = false;
             options.Events.OnRedirectToLogin = context => WriteAuthFailure(context.Response, 401, "Vui lòng đăng nhập để tiếp tục.");
             options.Events.OnRedirectToAccessDenied = context => WriteAuthFailure(context.Response, 403, "Tài khoản chưa có quyền thao tác.");
         });
@@ -59,7 +59,7 @@ static partial class AdminApi
     public static void MapAdmin(this WebApplication app)
     {
         var admin = app.MapGroup("/api/admin");
-        admin.MapPost("/session", Login);
+        admin.MapPost("/session", Login).RequireRateLimiting("sign-in");
         admin.MapGet("/session", (HttpContext context, CommerceStore store) => store.Read<object>(data =>
         {
             var email = context.User.FindFirstValue(ClaimTypes.NameIdentifier);
@@ -86,8 +86,10 @@ static partial class AdminApi
         staff.MapRetailAdmin();
     }
 
-    private static async Task<IResult> Login(LoginInput body, HttpContext context, CommerceStore store, IConfiguration config)
+    private static async Task<IResult> Login(LoginInput body, HttpContext context, CommerceStore store, IConfiguration config, IWebHostEnvironment environment)
     {
+        if (!environment.IsDevelopment())
+            return Results.NotFound();
         var configured = config["TERUS_ADMIN_PASSWORD"] ?? "TerusDemo!26";
         var email = Clean(body.Email).ToLowerInvariant();
         if (email.Length > 254 || body.Password is null || body.Password.Length > 128 ||
