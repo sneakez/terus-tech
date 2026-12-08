@@ -307,6 +307,9 @@ test("demo sign-up OTP, support form, and newsletter", async ({ page }, info) =>
 
 test("SEO, local assets, deep reload and HTTP 404", async ({ page, request }, info) => {
   test.skip(info.project.name !== "chrome");
+  const fallbackIcon = await request.get("/favicon.ico");
+  expect(fallbackIcon.ok()).toBeTruthy();
+  expect(fallbackIcon.headers()["content-type"]).toContain("image/svg+xml");
   await page.goto("/product/mecha-neo");
   await page.reload();
   await expect(page).toHaveTitle(/MacBook Neo.*TERUS TECH/);

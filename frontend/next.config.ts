@@ -6,6 +6,9 @@ const config: NextConfig = {
   outputFileTracingRoot: path.resolve(__dirname),
   poweredByHeader: false,
   devIndicators: false,
+  async rewrites() {
+    return [{ source: "/favicon.ico", destination: "/assets/terus-icon.svg" }];
+  },
 };
 
 export default config;
