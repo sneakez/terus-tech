@@ -55,8 +55,11 @@ async function audit(page: Page, path: string, width: number) {
     const candidates = Array.from(document.querySelectorAll<HTMLImageElement>("header img, main img, footer img"));
     const images = candidates.filter(img => img.loading !== "lazy" || img.getBoundingClientRect().top < innerHeight * 1.5);
     const broken = (await Promise.all(images.map(async img => {
-      try { img.loading = "eager"; await img.decode(); return ""; }
-      catch { return img.currentSrc || img.src; }
+      const source = img.currentSrc || img.src;
+      const image = img.loading === "lazy" && !img.complete ? new Image() : img;
+      if (image !== img) image.src = source;
+      try { await image.decode(); return ""; }
+      catch { return source; }
     }))).filter(Boolean);
     return { viewport, windowWidth: innerWidth, total: document.scrollingElement!.scrollWidth, mainWidth: main.getBoundingClientRect().width, outside, overlap, foreign, broken, font: document.fonts.check('400 16px Inter', 'Điện thoại, giỏ hàng, Mua sắm') };
   });
