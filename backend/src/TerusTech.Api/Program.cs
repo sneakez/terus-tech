@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using Microsoft.AspNetCore.DataProtection;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRateLimiter(options =>
@@ -12,8 +13,11 @@ builder.Services.AddRateLimiter(options =>
 builder.Services.AddProblemDetails();
 builder.Services.ConfigureHttpJsonOptions(options => options.SerializerOptions.MaxDepth = 32);
 builder.ConfigureAdmin();
-builder.Services.AddSingleton(_ => new CommerceStore(
-    builder.Configuration["TERUS_DATA_DIR"] ?? Path.Combine(builder.Environment.ContentRootPath, ".data")));
+var dataDirectory = builder.Configuration["TERUS_DATA_DIR"] ?? Path.Combine(builder.Environment.ContentRootPath, ".data");
+Directory.CreateDirectory(dataDirectory);
+builder.Services.AddDataProtection().SetApplicationName("TerusTech")
+    .PersistKeysToFileSystem(Directory.CreateDirectory(Path.Combine(dataDirectory, "keys")));
+builder.Services.AddSingleton(_ => new CommerceStore(dataDirectory));
 builder.WebHost.ConfigureKestrel(options =>
 {
     options.AddServerHeader = false;

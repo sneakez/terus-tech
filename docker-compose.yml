@@ -36,6 +36,7 @@ services:
     build: ./backend
     environment:
       ASPNETCORE_ENVIRONMENT: ${ASPNETCORE_ENVIRONMENT:-Development}
+      TERUS_DATA_DIR: /app/data
     ports:
       - "127.0.0.1:5156:8080"
     volumes:
