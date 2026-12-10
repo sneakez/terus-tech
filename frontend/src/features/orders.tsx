@@ -126,6 +126,7 @@ export function Cart() {
 
 export function Checkout() {
   const { state, catalog, store, ready, setState } = useShop();
+  const availablePayments = store?.checkoutMode === "cod" ? payments.slice(0, 1) : payments;
   const router = useRouter();
   const { busy, message, error, submit } = useFormSubmission();
   const [delivery, setDelivery] = useState<Delivery>("standard");
@@ -213,7 +214,7 @@ export function Checkout() {
       {store && <details className="checkout-section checkout-referral" open={state.referral ? true : undefined}><summary>Mã giới thiệu</summary><div className="form-grid">
         <Field name="referral" label="Mã giới thiệu cho đơn đầu tiên" maxLength={24} value={state.referral} onChange={event => setState(previous => ({ ...previous, referral: event.target.value.toUpperCase() }))} />
       </div></details>}
-      <div className="checkout-section"><h2>Phương thức thanh toán</h2><div className="payment-options">{payments.map(([value, label]) => <label className="radio-card" key={value}><input name="payment" type="radio" value={value} defaultChecked={value === "cod"} /><span>{label}</span></label>)}</div></div>
+      <div className="checkout-section"><h2>Phương thức thanh toán</h2><div className="payment-options">{availablePayments.map(([value, label]) => <label className="radio-card" key={value}><input name="payment" type="radio" value={value} defaultChecked={value === "cod"} /><span>{label}</span></label>)}</div></div>
       <Amounts subtotal={subtotal} fee={fee} reduction={reduction}>
         <Feedback message={message} error={error} />
         <button type="submit" className="btn btn-primary btn-block" disabled={busy}>{busy ? "Đang đặt hàng…" : "Đặt hàng"}</button>

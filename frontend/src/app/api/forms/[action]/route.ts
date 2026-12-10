@@ -22,7 +22,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ act
       });
       if (response.ok || response.status === 400 || response.status === 409) return NextResponse.json(await response.json(), { status: response.status });
     } catch { /* The form displays when the configured backend is unavailable. */ }
-    return NextResponse.json({ message: "Máy chủ demo đang gián đoạn. Vui lòng thử lại." }, { status: 503 });
+    return NextResponse.json({ message: "Máy chủ đang gián đoạn. Vui lòng thử lại." }, { status: 503 });
   }
 
   const prefix = action === "checkout" ? "TT" : action === "support" ? "HT" : "";

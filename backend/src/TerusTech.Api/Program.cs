@@ -15,9 +15,12 @@ builder.Services.ConfigureHttpJsonOptions(options => options.SerializerOptions.M
 builder.ConfigureAdmin();
 var dataDirectory = builder.Configuration["TERUS_DATA_DIR"] ?? Path.Combine(builder.Environment.ContentRootPath, ".data");
 Directory.CreateDirectory(dataDirectory);
+SQLitePCL.Batteries_V2.Init();
+var operations = new TerusOperations(builder.Configuration, builder.Environment);
+builder.Services.AddSingleton(operations);
 builder.Services.AddDataProtection().SetApplicationName("TerusTech")
     .PersistKeysToFileSystem(Directory.CreateDirectory(Path.Combine(dataDirectory, "keys")));
-builder.Services.AddSingleton(_ => new CommerceStore(dataDirectory));
+builder.Services.AddSingleton(new CommerceStore(dataDirectory, operations));
 builder.WebHost.ConfigureKestrel(options =>
 {
     options.AddServerHeader = false;
@@ -41,11 +44,10 @@ app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapGet("/health", () => Results.Ok(new { status = "ok", mode = "demo" }));
+app.MapGet("/health", (CommerceStore store) => store.Read(_ =>
+    Results.Ok(new { status = "ok", mode = operations.IsDemo ? "demo" : "cod" })));
 app.MapPost("/api/forms/{action}", IResult (string action, JsonElement input, CommerceStore store) =>
 {
-    if (!app.Environment.IsDevelopment())
-        return Results.NotFound();
     if (!DemoForms.Messages.TryGetValue(action, out var message))
         return Results.NotFound(new { message = "Không tìm thấy biểu mẫu." });
     if (input.ValueKind != JsonValueKind.Object)
@@ -53,6 +55,14 @@ app.MapPost("/api/forms/{action}", IResult (string action, JsonElement input, Co
     var error = DemoForms.Validate(action, input);
     if (error is not null)
         return Results.BadRequest(new { message = error });
+    if (!operations.IsDemo)
+    {
+        if (action is not ("checkout" or "support"))
+            return Results.BadRequest(new { message = "Tính năng này chưa được bật cho cửa hàng." });
+        if (action == "checkout" && DemoForms.Text(input, "payment") != "cod")
+            return Results.BadRequest(new { message = "Cửa hàng chỉ nhận thanh toán khi giao hàng." });
+        message = action == "checkout" ? "Đã đặt đơn thanh toán khi nhận hàng." : "Đã ghi nhận yêu cầu hỗ trợ.";
+    }
 
     return CommerceOperations.Result(() => CommerceOperations.AcceptForm(action, message, input, store));
 }).RequireRateLimiting("sign-in");

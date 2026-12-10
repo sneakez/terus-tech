@@ -12,8 +12,9 @@ static class CommerceOperations
     public static void MapStorefront(this WebApplication app)
     {
         var shop = app.MapGroup("/api/shop");
-        shop.MapGet("/catalog", (CommerceStore store) => store.Read(data => new
+        shop.MapGet("/catalog", (CommerceStore store, TerusOperations operations) => store.Read(data => new
         {
+            checkoutMode = operations.IsDemo ? "demo" : "cod",
             products = data.Products.Where(item => item.Published).ToArray(),
             promotions = data.Promotions.Where(item => item.Active).ToArray(),
             branches = store.Branches.Select(branch => RetailApi.BranchView(data, branch)).ToArray(),
@@ -30,8 +31,9 @@ static class CommerceOperations
                 if (!CanCancel(order)) throw new CommerceError("Đơn này đã qua bước có thể tự hủy.", 409);
                 return Tracking(ChangeOrder(data, order, "cancelled", "Khách mua hàng"));
             })));
-        shop.MapPost("/gifts", (GiftInput body, CommerceStore store) => Result(() => store.Write(data =>
+        shop.MapPost("/gifts", (GiftInput body, CommerceStore store, TerusOperations operations) => Result(() => store.Write(data =>
         {
+            if (!operations.IsDemo) throw new CommerceError("Phát hành thẻ quà tặng chưa được bật.", 409);
             if (body.Amount is not (200_000 or 500_000 or 1_000_000)) throw new CommerceError("Hãy chọn mệnh giá thẻ demo hợp lệ.");
             var now = DateTimeOffset.UtcNow;
             var gift = new DemoGift("GC" + Convert.ToHexString(RandomNumberGenerator.GetBytes(8)), body.Amount, body.Amount, now, now.AddYears(1));

@@ -86,17 +86,17 @@ static partial class AdminApi
         staff.MapRetailAdmin();
     }
 
-    private static async Task<IResult> Login(LoginInput body, HttpContext context, CommerceStore store, IConfiguration config, IWebHostEnvironment environment)
+    private static async Task<IResult> Login(LoginInput body, HttpContext context, CommerceStore store, IConfiguration config, TerusOperations operations)
     {
-        if (!environment.IsDevelopment())
-            return Results.NotFound();
-        var configured = config["TERUS_ADMIN_PASSWORD"] ?? "TerusDemo!26";
         var email = Clean(body.Email).ToLowerInvariant();
-        if (email.Length > 254 || body.Password is null || body.Password.Length > 128 ||
-            !CryptographicOperations.FixedTimeEquals(SHA256.HashData(Encoding.UTF8.GetBytes(configured)), SHA256.HashData(Encoding.UTF8.GetBytes(body.Password))))
-            return Results.Json(new { message = "Email hoặc mật khẩu demo chưa đúng." }, statusCode: 401);
+        if (email.Length > 254 || body.Password is not { Length: > 0 and <= 128 })
+            return Results.Json(new { message = "Email hoặc mật khẩu chưa đúng." }, statusCode: 401);
+        var authenticated = operations.IsDemo
+            ? CryptographicOperations.FixedTimeEquals(SHA256.HashData(Encoding.UTF8.GetBytes(config["TERUS_ADMIN_PASSWORD"] ?? "TerusDemo!26")), SHA256.HashData(Encoding.UTF8.GetBytes(body.Password)))
+            : operations.Verify(email, body.Password);
+        if (!authenticated) return Results.Json(new { message = "Email hoặc mật khẩu chưa đúng." }, statusCode: 401);
         var member = store.Read(data => data.Staff.Find(item => item.Active && item.Email == email));
-        if (member is null) return Results.Json(new { message = "Email hoặc mật khẩu demo chưa đúng." }, statusCode: 401);
+        if (member is null) return Results.Json(new { message = "Email hoặc mật khẩu chưa đúng." }, statusCode: 401);
         var identity = new ClaimsIdentity([new Claim(ClaimTypes.NameIdentifier, member.Email)], CookieAuthenticationDefaults.AuthenticationScheme);
         await context.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identity));
         return Results.Ok(Session(member));

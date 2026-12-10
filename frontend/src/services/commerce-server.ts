@@ -19,7 +19,10 @@ export async function proxyCommerce(request: Request, scope: "admin" | "shop", p
   const origin = request.headers.get("origin");
   const requestUrl = new URL(request.url);
   const requestHost = request.headers.get("host")?.toLowerCase();
-  const browserOrigin = requestHost ? `${requestUrl.protocol}//${requestHost}` : requestUrl.origin;
+  const canonicalSite = process.env.SITE_URL?.trim();
+  const browserOrigin = canonicalSite
+    ? new URL(canonicalSite).origin
+    : requestHost ? `${requestUrl.protocol}//${requestHost}` : requestUrl.origin;
   if (request.method !== "GET" && origin && origin !== browserOrigin)
     return NextResponse.json({ message: "Nguồn yêu cầu không hợp lệ." }, { status: 403 });
 

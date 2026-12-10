@@ -1,68 +1,81 @@
 using System.Security.Cryptography;
 using System.Text.Json;
+using Microsoft.Data.Sqlite;
 
 sealed class CommerceStore
 {
     private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
-    private readonly object gate = new();
-    private readonly string file;
+    private readonly string connectionString;
     public IReadOnlyList<StoreProduct> SeedProducts { get; }
     public IReadOnlyList<Branch> Branches { get; }
 
-    public CommerceStore(string directory)
+    public CommerceStore(string directory, TerusOperations operations)
     {
-        file = Path.Combine(directory, "admin-commerce-v1.json");
         using var seed = typeof(CommerceStore).Assembly.GetManifestResourceStream("CommerceSeed.json")
             ?? throw new InvalidOperationException("Missing demo commerce seed.");
         var catalog = JsonSerializer.Deserialize<StoreSeed>(seed, Json)
             ?? throw new InvalidOperationException("Invalid demo commerce seed.");
         SeedProducts = catalog.Products;
-        Branches = catalog.Branches;
+        Branches = operations.IsDemo ? catalog.Branches : operations.Branches;
+        connectionString = new SqliteConnectionStringBuilder
+        {
+            DataSource = Path.Combine(directory, operations.IsDemo ? "commerce-demo.db" : "commerce.db"),
+            DefaultTimeout = 30
+        }.ToString();
+        using var db = Open();
+        using var setup = db.CreateCommand();
+        setup.CommandText = "PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS commerce_state (id INTEGER PRIMARY KEY CHECK(id=1), json TEXT NOT NULL);";
+        setup.ExecuteNonQuery();
+        using var transaction = db.BeginTransaction(deferred: false);
+        using var command = db.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = "SELECT COUNT(*) FROM commerce_state WHERE id=1";
+        if ((long)command.ExecuteScalar()! == 0)
+        {
+            var previous = Path.Combine(directory, "admin-commerce-v1.json");
+            var initial = !operations.IsDemo ? new CommerceData { Staff = operations.InitialStaff.ToList() } :
+                File.Exists(previous) ? Deserialize(File.ReadAllText(previous)) : CreateDemo();
+            command.CommandText = "INSERT INTO commerce_state (id,json) VALUES (1,$json)";
+            command.Parameters.AddWithValue("$json", JsonSerializer.Serialize(initial, Json));
+            command.ExecuteNonQuery();
+        }
+        transaction.Commit();
     }
 
     public T Read<T>(Func<CommerceData, T> read)
     {
-        lock (gate) return read(Load());
+        using var db = Open();
+        using var command = db.CreateCommand();
+        command.CommandText = "SELECT json FROM commerce_state WHERE id=1";
+        return read(Deserialize((string)command.ExecuteScalar()!));
     }
 
     public T Write<T>(Func<CommerceData, T> update)
     {
-        lock (gate)
-        {
-            var data = Load();
-            var result = update(data);
-            Persist(data);
-            return result;
-        }
+        using var db = Open();
+        using var transaction = db.BeginTransaction(deferred: false);
+        using var command = db.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = "SELECT json FROM commerce_state WHERE id=1";
+        var data = Deserialize((string)command.ExecuteScalar()!);
+        var result = update(data);
+        command.CommandText = "UPDATE commerce_state SET json=$json WHERE id=1";
+        command.Parameters.AddWithValue("$json", JsonSerializer.Serialize(data, Json));
+        command.ExecuteNonQuery();
+        transaction.Commit();
+        return result;
     }
 
-    private CommerceData Load()
+    private SqliteConnection Open()
     {
-        if (!File.Exists(file))
-        {
-            var demo = CreateDemo();
-            Persist(demo);
-            return demo;
-        }
-        using var stream = File.OpenRead(file);
-        return JsonSerializer.Deserialize<CommerceData>(stream, Json)
-            ?? throw new InvalidDataException("Could not read the demo commerce data.");
+        var db = new SqliteConnection(connectionString);
+        db.Open();
+        return db;
     }
 
-    private void Persist(CommerceData data)
-    {
-        Directory.CreateDirectory(Path.GetDirectoryName(file)!);
-        var temporary = file + ".tmp";
-        try
-        {
-            using (var stream = File.Create(temporary)) JsonSerializer.Serialize(stream, data, Json);
-            File.Move(temporary, file, overwrite: true);
-        }
-        finally
-        {
-            if (File.Exists(temporary)) File.Delete(temporary);
-        }
-    }
+    private static CommerceData Deserialize(string json) =>
+        JsonSerializer.Deserialize<CommerceData>(json, Json)
+        ?? throw new InvalidDataException("Could not read the commerce data.");
 
     private CommerceData CreateDemo()
     {
